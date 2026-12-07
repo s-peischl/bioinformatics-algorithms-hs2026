@@ -26,6 +26,8 @@ This repository is meant for **students**: clone it, open the Quarto slides, and
   - Lab: `Slides/labs/09-bwt.ipynb`
 - **Week 10** — Algorithms on trees: neighbour-joining, bootstrap, parsimony, likelihood, Bayesian trees, the coalescent (`Slides/10-trees.qmd`, [PDF](Slides/10-trees.pdf))
   - Lab: `Slides/labs/10-trees.ipynb`
+- **Week 11** — Clustering and projection: hierarchical clustering, k-means, principal components, single-cell groups (`Slides/11-clustering.qmd`, [PDF](Slides/11-clustering.pdf))
+  - Lab: `Slides/labs/11-kmeans.ipynb` (needs `matplotlib`, `numpy`)
 
 Later weeks will be added as the course progresses.
 
@@ -61,6 +63,7 @@ Later weeks will be added as the course progresses.
    - Week 8: `Slides/labs/08-suffix.ipynb`
    - Week 9: `Slides/labs/09-bwt.ipynb`
    - Week 10: `Slides/labs/10-trees.ipynb`
+   - Week 11: `Slides/labs/11-kmeans.ipynb` (needs `matplotlib`, `numpy`)
 
 ## Course
 

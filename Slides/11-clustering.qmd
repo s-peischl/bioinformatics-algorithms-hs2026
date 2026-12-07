@@ -1,0 +1,758 @@
+---
+title: "Clustering and projection"
+subtitle: "Week 11"
+author: "Stephan Peischl"
+institute: "University of Bern"
+footer: "Algorithms · Week 11"
+format:
+  revealjs:
+    include-in-header:
+      text: |
+        <style>
+          :root { --r-main-font-size: 34px; }
+          .reveal img.sketch.below,
+          .reveal img.sketch.below.r-stretch { max-height: 255px !important; margin-top: 0.5em; }
+          .reveal img.sketch.r-stretch:not(.below) { max-height: 420px !important; }
+          .reveal .split img.sketch { max-height: 480px !important; }
+          .reveal img.sketch.huge,
+          .reveal img.sketch.huge.r-stretch { max-height: 500px !important; }
+          .reveal img.sketch.wide { width: 100%; max-height: none !important; }
+          .reveal ul li { margin: 0.25em 0; }
+        </style>
+---
+
+## Recap
+
+- **Week 10:** neighbour-joining built a family tree of virus samples by repeatedly joining the closest pair.
+- The tree was the answer: a history that really happened.
+
+This week we keep the machinery, joining close things and measuring distances, but drop the history. We are given cells and their genes, and we look for **groups** and for **directions** that nobody has labelled for us.
+
+## Cell types without labels {.section-head}
+
+Which cells are in this sample?
+
+## What is in a drop of blood?
+
+Blood carries many kinds of immune cells: **T cells** that kill infected cells, **B cells** that make antibodies, **monocytes** that swallow pathogens.
+
+- Each kind switches on its own genes. T cells make the protein CD3E; monocytes make CD14.
+- **Single-cell RNA sequencing** counts, for each of thousands of cells, how many copies of each gene's RNA it contains.
+- No cell arrives with a label. The kinds must be **found** in the counts.
+
+## Why it matters: a new cell type
+
+In 2018 two groups sequenced single cells from the airways of mice and humans and grouped them by their genes (Montoro et al., 2018; Plasschaert et al., 2018).
+
+- A small group, about 1 % of the cells, did not match any known type: the **ionocytes**, cells specialised in moving ions (salt) across the airway lining.
+- They carry most of the airway's **CFTR**: a channel that lets chloride out of the cell. Water follows the salt and keeps the mucus thin. When CFTR is broken, the mucus turns thick and sticky: cystic fibrosis.
+- Nobody had looked for them. The grouping algorithm found them.
+
+::: {.takeaway}
+Large projects such as the Human Cell Atlas (Regev et al., 2017) map every cell type of the body in this way. The first step is always an algorithm that invents groups.
+:::
+
+## A table of cells
+
+![](img/cells-matrix.svg){.sketch .huge}
+
+## Each cell is a point
+
+:::: {.split .fig-right}
+::: {.pane}
+Keep only two genes, the T-cell gene CD3E and the monocyte gene CD14. Each cell becomes a point in the plane.
+
+- Cells $A, B, C$: much CD14, little CD3E.
+- Cells $D, E, F$: the opposite.
+- Cell $G$: some of each.
+
+With 20,000 genes each cell is a point in 20,000 dimensions. The algorithms are the same; only the picture is lost.
+:::
+::: {.pane}
+![](img/cells-plot.svg){.sketch}
+:::
+::::
+
+## Two questions on the same points
+
+| | clustering | projection |
+|---|---|---|
+| asks | which cells belong together? | which directions show the most variation? |
+| answer | groups | new axes |
+| today | hierarchical clustering, k-means | principal component analysis |
+
+Both start from the same table, and in practice they are used together: first project, then group.
+
+## The idea of this week
+
+::: {.idea}
+A good group is tight inside and far from the others. **Hierarchical clustering** merges the two closest groups again and again, like neighbour-joining, and records the merges as a tree. **k-means** picks $k$ centres and alternates two steps: give each cell to its nearest centre, then move each centre to the mean of its cells. **Principal component analysis** finds the directions along which the cells vary most, so that a few axes summarise thousands of genes.
+:::
+
+::: {.goals}
+By the end of this meeting you should be able to:
+
+1. Run hierarchical clustering by hand, and say how single and complete linkage differ.
+2. Run two rounds of k-means by hand, and say why the start matters.
+3. Explain what the first principal component is, and why it is computed before clustering.
+:::
+
+## Problem statement
+
+::: {.io}
+::: {.in}
+**Input**
+
+$n$ cells, each measured on $d$ genes: $n$ points in $d$ dimensions. A way to measure distance between two cells.
+:::
+::: {.arrow}
+→
+:::
+::: {.out}
+**Output**
+
+Groups of cells (a partition, or a tree of merges); or a few new axes that keep most of the variation.
+:::
+:::
+
+::: {.toy}
+**Running example.** Seven cells $A$–$G$, two genes, the points on the previous slides. The same seven cells for every method. The lab notebook `labs/11-kmeans.ipynb` computes every number.
+:::
+
+## What is a group? {.section-head}
+
+Tight inside, far apart.
+
+## Two conditions
+
+:::: {.split .fig-right}
+::: {.pane}
+- **Homogeneity:** cells in the same group are similar. Distances inside a group are short.
+- **Separation:** cells in different groups are different. Distances between groups are long.
+
+Monocytes and T cells satisfy both. Cell $G$ is the hard case: it is not very close to either group.
+:::
+::: {.pane}
+![](img/homog-sep.svg){.sketch}
+:::
+::::
+
+## Measuring distance
+
+The simplest choice: add up the differences, gene by gene (the **city-block** distance).
+
+- $A = (0, 6)$ and $C = (1, 6)$: $|0 - 1| + |6 - 6| = 1$.
+- $A$ and $D = (8, 0)$: $8 + 6 = 14$.
+
+|  | A | B | C | D | E | F | G |
+|--:|--:|--:|--:|--:|--:|--:|--:|
+| A | 0 | 4 | 1 | 14 | 15 | 12 | 6 |
+| B | 4 | 0 | 5 | 18 | 19 | 16 | 10 |
+| C | 1 | 5 | 0 | 13 | 14 | 11 | 5 |
+| D | 14 | 18 | 13 | 0 | 3 | 2 | 8 |
+| E | 15 | 19 | 14 | 3 | 0 | 3 | 9 |
+| F | 12 | 16 | 11 | 2 | 3 | 0 | 6 |
+| G | 6 | 10 | 5 | 8 | 9 | 6 | 0 |
+
+## Distance is a choice
+
+- **City-block** adds differences; **Euclidean** takes the straight line, $\sqrt{\sum (\text{difference})^2}$.
+- A gene with huge counts dominates every distance. Counts are therefore usually **log-transformed** and genes scaled before clustering.
+- **Correlation** asks whether two cells rise and fall on the same genes, regardless of the level.
+
+::: {.takeaway}
+The algorithm comes after this choice and does not question it. Always say which distance you used.
+:::
+
+## Hierarchical clustering {.section-head}
+
+Merge the two closest groups, again and again.
+
+## Agglomerate
+
+1. Start with every cell as its own group.
+2. Find the two **closest** groups, and merge them.
+3. Write the new group's distance to every other group.
+4. Repeat until one group is left.
+
+The order of the merges forms a tree, the **dendrogram**. This is the same loop as neighbour-joining in week 10, without the branch-length formula. The question is step 3: how far is a group from a group?
+
+## Distance between groups: the linkage
+
+![](img/linkage-types.svg){.sketch}
+
+- **Single:** the closest pair, one cell from each group. **Complete:** the farthest pair.
+- **Average:** the mean over all pairs; in phylogenetics, the tree method UPGMA (Sokal & Michener, 1958).
+
+## Complete linkage, merge 1
+
+:::: {.split .fig-right}
+::: {.pane}
+Smallest entry of the table: $d(A, C) = 1$. Merge $A$ and $C$.
+
+New row for $AC$, the **farthest** pair to each other cell:
+
+::: {.small}
+| B | D | E | F | G |
+|---|---|---|---|---|
+| 5 | 14 | 15 | 12 | 6 |
+:::
+
+For example $d(AC, B) = \max(4, 5) = 5$. All other rows stay as they were.
+:::
+::: {.pane}
+![](img/hc-1.svg){.sketch}
+:::
+::::
+
+## Merge 2
+
+:::: {.split .fig-right}
+::: {.pane}
+The smallest entry is now $d(D, F) = 2$. Merge $D$ and $F$.
+
+New row for $DF$:
+
+::: {.small}
+| B | E | G | $AC$ |
+|---|---|---|---|
+| 18 | 3 | 8 | 14 |
+:::
+
+For example $d(DF, G) = \max(8, 6) = 8$.
+:::
+::: {.pane}
+![](img/hc-2.svg){.sketch}
+:::
+::::
+
+## Merge 3
+
+:::: {.split .fig-right}
+::: {.pane}
+The smallest entry is $d(E, DF) = \max(3, 3) = 3$. Merge them into $DEF$.
+
+The T cells are one group. Its distance to $G$ is now $\max(8, 9, 6) = 9$, to $B$ it is 19, to $AC$ 15.
+:::
+::: {.pane}
+![](img/hc-3.svg){.sketch}
+:::
+::::
+
+## Merge 4: the monocytes
+
+:::: {.split .fig-right}
+::: {.pane}
+Four groups are left:
+
+::: {.small}
+| | B | G | $AC$ | $DEF$ |
+|---|---|---|---|---|
+| B | 0 | 10 | 5 | 19 |
+| G | 10 | 0 | 6 | 9 |
+| $AC$ | 5 | 6 | 0 | 15 |
+:::
+
+The smallest entry is $d(B, AC) = 5$. Merge into $ABC$.
+:::
+::: {.pane}
+![](img/hc-4.svg){.sketch}
+:::
+::::
+
+## Merge 5: where does $G$ go?
+
+:::: {.split .fig-right}
+::: {.pane}
+$G$ against the two groups, farthest pair:
+
+- $d(G, ABC) = \max(6, 10, 5) = 10$, because of $B$.
+- $d(G, DEF) = \max(8, 9, 6) = 9$, because of $E$.
+
+$9 < 10$: $G$ joins the T cells. The last merge, $ABC$ with $DEFG$, happens at 19.
+:::
+::: {.pane}
+![](img/hc-5.svg){.sketch}
+:::
+::::
+
+## The dendrogram
+
+![](img/dendro-complete.svg){.sketch .huge}
+
+## Reading the dendrogram
+
+- Each horizontal bar is a merge; its **height** is the distance at which it happened.
+- Short bars at the bottom: tight groups. A long gap before the next merge: well separated groups.
+- Here the last merge happens at 19, far above all others: two clear groups.
+
+The leaves can be swapped at any bar without changing the tree; only the merges matter.
+
+## Single linkage: the same start, another end
+
+:::: {.split .fig-right}
+::: {.pane}
+Merges 1–4 build the same groups, $AC$, $DF$, $DEF$, $ABC$. The difference is $G$, now judged by its **nearest** cell:
+
+- $d(G, ABC) = \min(6, 10, 5) = 5$, because of $C$.
+- $d(G, DEF) = \min(8, 9, 6) = 6$, because of $F$.
+
+$5 < 6$: $G$ joins the **monocytes**.
+:::
+::: {.pane}
+![](img/hc-5s.svg){.sketch}
+:::
+::::
+
+## Two linkages, two trees
+
+![](img/dendro-single.svg){.sketch .huge}
+
+## Average linkage: a third verdict
+
+Average linkage takes the mean over all pairs:
+
+- $d(G, ABC) = (6 + 10 + 5)/3 = 7$.
+- $d(G, DEF) = (8 + 9 + 6)/3 = 7.7$.
+
+$G$ joins the monocytes, at 7. Two of three linkages put $G$ with the monocytes; the best k-means grouping, later today, will agree.
+
+::: {.takeaway}
+Clear groups come out the same under every linkage. Borderline cells such as $G$ are where the choice shows.
+:::
+
+## Why the linkages disagree
+
+- **Single** looks at the nearest member: a group grows if **one** of its cells is close. It can link two groups through a chain of points in between.
+- **Complete** looks at the farthest member: a group grows only if **all** its cells are close. It makes compact, round groups.
+- **Average** sits between them.
+
+![](img/chain.svg){.sketch .below}
+
+## Cutting the tree
+
+![](img/dendro-cut.svg){.sketch}
+
+A dendrogram holds every number of groups at once. Cut it at a height: the branches crossing the cut are the groups. Cut at 12: two groups. Cut at 7: three groups, with $G$ alone.
+
+## What hierarchical clustering costs
+
+- The distance table has $n^2$ entries, and each of $n - 1$ merges searches it: $O(n^3)$ time for the simple version, $O(n^2)$ memory.
+- 1,000 cells: a million distances, fine.
+- 1,000,000 cells: $10^{12}$ distances, which do not fit in any computer's memory.
+
+::: {.takeaway}
+Hierarchical clustering gives the most information, a whole tree of groups, and is the method of choice for hundreds to thousands of samples, for example in heat maps of gene expression (Eisen et al., 1998).
+:::
+
+## k-means {.section-head}
+
+Choose $k$ centres; move them until they settle.
+
+## The goal of k-means
+
+Choose a number of groups $k$. Place $k$ **centres** and give each cell to its nearest centre. Measure how well the centres fit by the **sum of squares**:
+
+$$
+\text{SS} = \sum_{\text{cells}} (\text{squared distance to its centre})
+$$
+
+with squared distance $= (\text{difference in gene 1})^2 + (\text{difference in gene 2})^2$.
+
+Small SS: every cell is close to its centre. The best grouping has the smallest SS, but trying every grouping is again exhaustive search.
+
+## Lloyd's algorithm
+
+Lloyd's algorithm (Lloyd, 1957; MacQueen, 1967) alternates two steps:
+
+1. **Assign:** give each cell to its nearest centre.
+2. **Update:** move each centre to the **mean** of its cells.
+
+Repeat until no cell changes its centre. Like week 6, each step is a local improvement; nothing guarantees the best grouping.
+
+## Round 1: the start
+
+:::: {.split .fig-right}
+::: {.pane}
+$k = 2$. Start the centres on two cells: $A = (0, 6)$ (orange) and $D = (8, 0)$ (blue).
+
+Next: for every cell, the squared distance to each centre.
+:::
+::: {.pane}
+![](img/km-0.svg){.sketch}
+:::
+::::
+
+## Round 1: assign
+
+| cell | to centre $(0, 6)$ | to centre $(8, 0)$ | nearest |
+|---|---|---|---|
+| $A$ | 0 | 100 | orange |
+| $B$ | 16 | 164 | orange |
+| $C$ | 1 | 85 | orange |
+| $D$ | 100 | 0 | blue |
+| $E$ | 125 | 5 | blue |
+| $F$ | 80 | 4 | blue |
+| $G$ | $4^2 + 2^2 = 20$ | $4^2 + 4^2 = 32$ | **orange** |
+
+Orange: $A, B, C, G$. Blue: $D, E, F$.
+
+## Round 1, the picture
+
+:::: {.split .fig-right}
+::: {.pane}
+Each cell is joined to its nearest centre.
+
+$G$ is closer to the centre on $A$ than to the one on $D$, so it goes with the monocytes.
+
+Sum of squares: $0 + 16 + 1 + 20 + 0 + 5 + 4 = 46$.
+:::
+::: {.pane}
+![](img/km-1.svg){.sketch}
+:::
+::::
+
+## Round 1: update
+
+:::: {.split .fig-right}
+::: {.pane}
+Move each centre to the mean of its cells:
+
+- Orange: $A, B, C, G$: $\bigl(\tfrac{0+0+1+4}{4}, \tfrac{6+10+6+4}{4}\bigr) = (1.25, 6.5)$.
+- Blue: $D, E, F$: $\bigl(\tfrac{8+10+8}{3}, \tfrac{0+1+2}{3}\bigr) = (8.67, 1)$.
+
+The centres move into the middle of their groups.
+:::
+::: {.pane}
+![](img/km-2.svg){.sketch}
+:::
+::::
+
+## Round 2: assign again
+
+:::: {.split .fig-right}
+::: {.pane}
+With the new centres, the only close call is $G$:
+
+- to $(1.25, 6.5)$: $2.75^2 + 2.5^2 = 13.8$
+- to $(8.67, 1)$: $4.67^2 + 3^2 = 30.8$
+
+No cell changes its centre, so the means do not move either. **Stop.** Sum of squares: $34.4$, down from 46.
+:::
+::: {.pane}
+![](img/km-3.svg){.sketch}
+:::
+::::
+
+## Why Lloyd always stops
+
+- **Assign** never increases the sum of squares: each cell moves to a closer centre, or stays.
+- **Update** never increases it either: the mean is the point with the smallest sum of squared distances to a set of points.
+- There are only finitely many ways to split the cells, and the sum of squares cannot go back up. So the loop must end.
+
+It ends at a grouping that neither step can improve. That need not be the best one.
+
+## The start decides
+
+![](img/km-two-ends.svg){.sketch .wide}
+
+Start instead on $A$ and $G$. Now $G$ starts as a centre, collects the T cells, and the algorithm stops with $G$ among the T cells, sum of squares $39.1$. Both results are stable; only the left one is the best possible split.
+
+## Better starts
+
+- **Many starts:** run Lloyd from, say, 10 random starts and keep the result with the smallest sum of squares.
+- **k-means++** (Arthur & Vassilvitskii, 2007): choose the first centre at random, then each next centre far from the ones already chosen. Starts spread over the data rarely get stuck.
+
+Both are standard in every k-means program.
+
+## How many groups?
+
+:::: {.split .fig-right}
+::: {.pane}
+The best sum of squares always falls as $k$ grows: with $k = 7$, each cell is its own centre and the sum is 0.
+
+Look for the **elbow**: the $k$ after which adding a group helps little. Here the big drop is from $k = 1$ to $k = 2$.
+
+$k$ is a choice about the biology, not a result of the algorithm.
+:::
+::: {.pane}
+![](img/km-elbow.svg){.sketch}
+:::
+::::
+
+## What k-means costs, and what it assumes
+
+- **Cost:** each round computes $n \cdot k$ distances in $d$ dimensions: $O(nkd)$ per round, and few rounds are needed. Millions of cells are possible.
+- **Assumes** round groups of similar size: a cell goes to the nearest centre, nothing else.
+- **No tree:** one grouping for one $k$.
+
+::: {.takeaway}
+Hierarchical clustering: a whole tree, but $O(n^3)$. k-means: one grouping, fast, but $k$ and the start must be chosen.
+:::
+
+## Projection: principal components {.section-head}
+
+Summarise many genes with a few axes.
+
+## Too many dimensions to look at
+
+- A cell has 20,000 coordinates. We can draw 2.
+- Many genes move together: the genes of one cell type rise and fall as a block. The cloud of cells is **flat** in most directions.
+- So a few well-chosen directions capture most of the differences between cells.
+
+**Principal component analysis** (Pearson, 1901; Hotelling, 1933) finds those directions.
+
+## Step 1: centre the cells
+
+Subtract the mean of each gene, so that the cloud sits around the origin.
+
+- Mean CD3E: $(0 + 0 + 1 + 8 + 10 + 8 + 4)/7 = 4.43$.
+- Mean CD14: $(6 + 10 + 6 + 0 + 1 + 2 + 4)/7 = 4.14$.
+
+Cell $A = (0, 6)$ becomes $(-4.43, 1.86)$. Now every direction through the origin is a candidate axis.
+
+## Step 2: project onto a direction
+
+:::: {.split .fig-right}
+::: {.pane}
+Pick a direction: a line through the origin. Drop each cell straight onto the line. Its position on the line is one number per cell.
+
+Along the CD3E axis (0°), the dots spread with variance 15.4.
+:::
+::: {.pane}
+![](img/pca-proj-0.svg){.sketch}
+:::
+::::
+
+## Step 3: try another direction
+
+:::: {.split .fig-right}
+::: {.pane}
+At 135°, along the line from the T cells to the monocytes, the dots spread much more: variance 24.4.
+
+| direction | variance along it |
+|---|---|
+| 0° (CD3E) | 15.4 |
+| 45° | 1.4 |
+| 90° (CD14) | 10.4 |
+| 135° | 24.4 |
+:::
+::: {.pane}
+![](img/pca-proj-135.svg){.sketch}
+:::
+::::
+
+## A projection, by hand
+
+The direction at 135° is $w = (-0.71, 0.71)$. A cell's position along it: multiply its centred coordinates by $w$ and add.
+
+| cell | centred | position along $w$ |
+|---|---|---|
+| $A$ | $(-4.43, 1.86)$ | $0.71 \cdot 4.43 + 0.71 \cdot 1.86 = 4.44$ |
+| $B$ | $(-4.43, 5.86)$ | 7.27 |
+| $D$ | $(3.57, -4.14)$ | $-5.45$ |
+| $G$ | $(-0.43, -0.14)$ | 0.20 |
+
+The variance along $w$ is the mean of the squared positions of all seven cells: 24.4.
+
+## The first principal component
+
+:::: {.split .fig-right}
+::: {.pane}
+- **PC1**, the first principal component: the direction with the **largest** variance. Here at 141°, variance 24.7: 96 % of all the spread.
+- **PC2**: the best direction at right angles to PC1. Here only 4 % is left.
+
+One number per cell, its position along PC1, keeps almost everything.
+:::
+::: {.pane}
+![](img/pca-axes.svg){.sketch}
+:::
+::::
+
+## What PC1 says about the cells
+
+![](img/pca-scores.svg){.sketch .wide}
+
+- T cells at one end, monocytes at the other, $G$ in the middle, at 0.2.
+- PC1 is a mix of genes: $-0.78 \times$ CD3E $+ 0.63 \times$ CD14. The weights, called **loadings**, say which genes drive the axis: here, "more monocyte gene, less T-cell gene".
+
+## How the computer finds the axes
+
+We tried four directions. The computer finds the best one exactly:
+
+1. Centre the data.
+2. Compute the **covariance table**: for each pair of genes, how strongly they vary together. Here: variances 15.4 and 10.4, covariance $-11.5$.
+3. The principal components are the **eigenvectors** of that table; the eigenvalues, 24.7 and 1.1, are the variances along them.
+
+For 20,000 genes the table is $20{,}000 \times 20{,}000$, and programs compute only the first 50 or so components.
+
+## Why compute it before clustering
+
+- **Less noise:** single genes are noisy counts; components average many genes.
+- **Faster:** distances in 50 dimensions instead of 20,000.
+- **Pictures:** PC1 against PC2 shows the main structure at a glance.
+
+::: {.takeaway}
+Principal component analysis does not group anything. It finds axes. A small but distinct cell type, such as the ionocytes, may barely move PC1: look at more components before concluding that a group is not there.
+:::
+
+## The same picture for genomes
+
+The method does not care what the columns are. Replace genes by genetic variants, and cells by people:
+
+- Novembre et al. (2008) took genotypes of about 1,400 Europeans at about 200,000 genetic variants.
+- PC1 against PC2 reproduced the **map of Europe**: people from neighbouring countries sat next to each other.
+- In genome-wide association studies, the first components are used to correct for ancestry.
+
+## Which method today? {.section-head}
+
+From seven cells to a million.
+
+## How single-cell data are grouped today
+
+![](img/pipeline.svg){.sketch .wide}
+
+Programs such as Seurat and Scanpy run the same chain on every data set. The grouping step is no longer k-means or hierarchical clustering, but a graph.
+
+## The neighbour graph
+
+:::: {.split .fig-right}
+::: {.pane}
+Join each cell to its 2 nearest cells (in practice 15 to 30, in the principal component space).
+
+- Cells of one type form a densely connected piece.
+- Here: $A, B, C, G$ and $D, E, F$, the same split as the best k-means result.
+
+Only $n \times 15$ edges: no million-by-million table.
+:::
+::: {.pane}
+![](img/knn-graph.svg){.sketch}
+:::
+::::
+
+## Groups in a graph
+
+A group is a set of cells with many edges inside and few to the outside.
+
+- Algorithms such as **Louvain** (Blondel et al., 2008) and **Leiden** (Traag et al., 2019) move cells between groups greedily, keeping moves that increase that contrast.
+- They need no $k$, find groups of any shape, and handle millions of cells.
+
+## Pictures are not distances
+
+Two methods, **t-SNE** (van der Maaten & Hinton, 2008) and **UMAP** (McInnes et al., 2018), place cells in a plane so that neighbours stay neighbours.
+
+- They make the familiar colourful maps of single-cell papers.
+- Sizes of groups, and distances between groups, in those maps mean little.
+- They are for **looking**, not for measuring: groups are found on the neighbour graph, not on the picture.
+
+## Four methods side by side
+
+| method | gives | scales to | used for |
+|---|---|---|---|
+| hierarchical | a tree of groups | thousands | heat maps, small studies |
+| k-means | $k$ groups | millions | fast grouping when $k$ is known |
+| principal components | axes | millions | first step everywhere; ancestry |
+| neighbour graph | groups of any shape | millions | standard for single cells |
+
+## Back to the ionocytes
+
+1. Count RNA in each airway cell.
+2. Reduce 20,000 genes to a few dozen principal components.
+3. Build the neighbour graph, find its groups.
+4. One small group shares a set of genes nobody had grouped before, among them CFTR: a new cell type.
+
+The biology then starts: staining tissue for these genes confirmed that the cells exist.
+
+## Open `labs/11-kmeans.ipynb`
+
+::: {.lab}
+::: {.lab-tag}
+Lab · at home, or shown in class · Python, with plots
+:::
+
+1. The seven cells and their distances, as a plot and a heat map.
+2. Dendrograms for complete, single and average linkage: where does $G$ go?
+3. Lloyd round by round from $A, D$ and from $A, G$ (34.4 and 39.1); every start; the elbow.
+4. Variance in every direction, PC1 at 141°, one number per cell.
+5. 180 simulated cells on 30 genes: principal components, then k-means. Add a rare type.
+6. Answer Q1–Q3 without notes.
+:::
+
+## A bit of history
+
+::: {.history}
+- **Pearson** (1901), **Hotelling** (1933): principal axes of a cloud of points.
+- **Lloyd** (1957), **MacQueen** (1967): k-means.
+- **Sokal & Michener** (1958): average linkage, UPGMA.
+- **Eisen et al.** (1998): hierarchical clustering of gene expression, shown as a heat map.
+- **Novembre et al.** (2008): genes mirror geography within Europe.
+- **Montoro et al.**, **Plasschaert et al.** (2018): ionocytes found by single-cell clustering.
+:::
+
+## Tools that use this
+
+::: {.tools}
+- **scikit-learn**, R's `hclust`, `kmeans`, `prcomp`: today's algorithms.
+- **Seurat**, **Scanpy**: the single-cell chain, from counts to groups and pictures.
+- **PLINK**, **EIGENSOFT**: principal components of genotypes.
+:::
+
+## Extensions
+
+::: {.ext}
+- **Choosing $k$:** besides the elbow, scores such as the silhouette compare distances inside and between groups.
+- **Mixture models:** groups as overlapping bell-shaped clouds; each cell gets a probability for each group, instead of a hard assignment.
+- **Batch effects:** cells measured on different days can separate by day, not by type; integration methods remove that first.
+:::
+
+## What you should be able to answer
+
+::: {.muted}
+Without notes. Q1–Q2 cover today's material; **Q3** asks about a situation we did not practise.
+:::
+
+::: {.qs}
+::: {.q}
+[Q1]{.tag} Under complete linkage, cell $G$ joins the T cells; under single linkage, the monocytes. Explain why, using the distances.
+:::
+::: {.q}
+[Q2]{.tag} Lloyd's algorithm stopped at sum of squares 39.1 from one start and 34.4 from another. Why can it stop at a worse grouping, and how do programs avoid it?
+:::
+::: {.q .q3}
+[Q3]{.tag} A rare cell type makes up 1 % of the cells. Would it show up on PC1? Would k-means with $k = 2$ find it? What would you try instead?
+:::
+:::
+
+::: notes
+Q3: no to both, most likely. PC1 follows the largest variation, dominated by abundant types; k = 2 splits the main types. Try more components and a neighbour graph with community detection, or a larger k, then look for a small group with its own marker genes.
+:::
+
+## Summary
+
+::: {.takeaway}
+A group is tight inside and far from the rest; the distance is a choice. Hierarchical clustering merges the closest groups and records a tree; the linkage decides where borderline cells go.
+:::
+
+::: {.takeaway}
+k-means alternates assign and update; the sum of squares never rises, but the start decides where it stops.
+:::
+
+::: {.takeaway}
+Principal components are the directions of largest variance. Compute them first, then group, today on a neighbour graph.
+:::
+
+## Next week
+
+**Linear separators and kernels.**
+
+Today no cell had a label. Next week some cells do: "infected" or "healthy". We look for a line that separates the two kinds, and choose the line with the widest margin, so that new cells are classified safely.
+
+## Reading
+
+::: {.read}
+- Jones & Pevzner (2004). *An Introduction to Bioinformatics Algorithms*, chapter 10.
+- Hastie, Tibshirani & Friedman (2009). *The Elements of Statistical Learning*, chapter 14.
+- Novembre et al. (2008). Genes mirror geography within Europe. *Nature* 456.
+- Montoro et al. (2018). A revised airway epithelial hierarchy includes CFTR-expressing ionocytes. *Nature* 560.
+- Luecken & Theis (2019). Current best practices in single-cell RNA-seq analysis. *Mol. Syst. Biol.* 15.
+:::

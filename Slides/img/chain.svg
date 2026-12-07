@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="1260" height="364" preserveAspectRatio="xMidYMid meet">
+  <rect width="900" height="260" fill="#ffffff"/>
+  <defs><marker id="ah-2a5a8c" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#2a5a8c"/></marker><marker id="ah-b56a3a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#b56a3a"/></marker><marker id="ah-6b7380" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#6b7380"/></marker><marker id="ah-1c2430" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1c2430"/></marker></defs>
+  <line x1="120.0" y1="170.0" x2="220.0" y2="128.0" stroke="#b56a3a" stroke-width="2.6"/>
+  <line x1="220.0" y1="128.0" x2="295.0" y2="152.0" stroke="#b56a3a" stroke-width="2.6"/>
+  <line x1="295.0" y1="152.0" x2="370.0" y2="128.0" stroke="#b56a3a" stroke-width="2.6"/>
+  <line x1="370.0" y1="128.0" x2="445.0" y2="152.0" stroke="#b56a3a" stroke-width="2.6"/>
+  <line x1="445.0" y1="152.0" x2="520.0" y2="128.0" stroke="#b56a3a" stroke-width="2.6"/>
+  <line x1="520.0" y1="128.0" x2="595.0" y2="152.0" stroke="#b56a3a" stroke-width="2.6"/>
+  <line x1="595.0" y1="152.0" x2="670.0" y2="128.0" stroke="#b56a3a" stroke-width="2.6"/>
+  <line x1="670.0" y1="128.0" x2="730.0" y2="180.0" stroke="#b56a3a" stroke-width="2.6"/>
+  <circle cx="80" cy="110" r="12" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.2"/>
+  <circle cx="120" cy="170" r="12" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.2"/>
+  <circle cx="150" cy="90" r="12" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.2"/>
+  <circle cx="60" cy="180" r="12" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.2"/>
+  <circle cx="760" cy="110" r="12" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.2"/>
+  <circle cx="800" cy="170" r="12" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.2"/>
+  <circle cx="730" cy="180" r="12" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.2"/>
+  <circle cx="820" cy="90" r="12" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.2"/>
+  <circle cx="220" cy="128" r="10" fill="#f4f5f7" stroke="#1c2430" stroke-width="2"/>
+  <circle cx="295" cy="152" r="10" fill="#f4f5f7" stroke="#1c2430" stroke-width="2"/>
+  <circle cx="370" cy="128" r="10" fill="#f4f5f7" stroke="#1c2430" stroke-width="2"/>
+  <circle cx="445" cy="152" r="10" fill="#f4f5f7" stroke="#1c2430" stroke-width="2"/>
+  <circle cx="520" cy="128" r="10" fill="#f4f5f7" stroke="#1c2430" stroke-width="2"/>
+  <circle cx="595" cy="152" r="10" fill="#f4f5f7" stroke="#1c2430" stroke-width="2"/>
+  <circle cx="670" cy="128" r="10" fill="#f4f5f7" stroke="#1c2430" stroke-width="2"/>
+  <text x="450.0" y="245.0" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" font-weight="normal" fill="#6b7380">each step is short, so single linkage merges the two groups through the chain</text>
+</svg>
