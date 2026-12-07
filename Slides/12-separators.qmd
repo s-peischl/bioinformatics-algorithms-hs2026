@@ -1,0 +1,627 @@
+---
+title: "Linear separators and kernels"
+subtitle: "Week 12"
+author: "Stephan Peischl"
+institute: "University of Bern"
+footer: "Algorithms · Week 12"
+format:
+  revealjs:
+    include-in-header:
+      text: |
+        <style>
+          :root { --r-main-font-size: 34px; }
+          .reveal img.sketch.below,
+          .reveal img.sketch.below.r-stretch { max-height: 255px !important; margin-top: 0.5em; }
+          .reveal img.sketch.r-stretch:not(.below) { max-height: 420px !important; }
+          .reveal .split img.sketch { max-height: 480px !important; }
+          .reveal img.sketch.huge,
+          .reveal img.sketch.huge.r-stretch { max-height: 500px !important; }
+          .reveal img.sketch.wide { width: 100%; max-height: none !important; }
+          .reveal ul li { margin: 0.25em 0; }
+        </style>
+---
+
+## Recap
+
+- **Week 11:** cells came without labels. We invented groups (clustering) and axes (principal components).
+- Now some samples **come with a label**: this patient has one kind of leukaemia, that one the other.
+
+The task changes: learn a rule from the labelled samples, and use it to label a **new** sample.
+
+## Two leukaemias {.section-head}
+
+Same symptoms, different treatment.
+
+## ALL or AML?
+
+Two acute leukaemias look alike under the microscope, but need different treatment:
+
+- **ALL**, acute lymphoblastic leukaemia: cancer of the cells that would become lymphocytes.
+- **AML**, acute myeloid leukaemia: cancer of the cells that would become myeloid cells such as monocytes.
+
+The wrong diagnosis means the wrong chemotherapy. In 1999 telling them apart took experienced specialists and several laboratory tests.
+
+## A rule learned from expression
+
+Golub et al. (1999) measured the expression of about 7,000 genes in bone-marrow samples of **38 patients** whose diagnosis was known: 27 ALL, 11 AML.
+
+- They learned a rule from these 38 labelled samples.
+- They then applied it to **34 new patients**, whose diagnosis the rule had never seen.
+- One of the first demonstrations that a tumour can be classified from its gene expression alone.
+
+::: {.takeaway}
+The algorithmic question: given labelled points in a space of thousands of genes, find a rule that will also be right for the **next** patient.
+:::
+
+## Each patient is a point
+
+:::: {.split .fig-right}
+::: {.pane}
+Keep two genes. Each patient becomes a point, coloured by the diagnosis:
+
+- $A, B, C, D$: ALL (blue).
+- $E, F, G, H$: AML (orange).
+
+A **straight line** between the colours is the simplest rule: a new patient on one side is called ALL, on the other AML.
+:::
+::: {.pane}
+![](img/patients.svg){.sketch}
+:::
+::::
+
+## The idea of this week
+
+::: {.idea}
+A line $w \cdot x + b = 0$ splits the plane; the **sign** of $w \cdot x + b$ is the diagnosis. The **perceptron** finds a separating line by correcting it at every mistake. Of all separating lines, the one with the **widest strip** of empty space around it is the safest for new patients, and it is fixed by a few patients only: the **support vectors**. When no line works, a **kernel** lets the same algorithms draw curved boundaries, without ever computing the curved coordinates.
+:::
+
+::: {.goals}
+By the end of this meeting you should be able to:
+
+1. Run the perceptron by hand, and say what it guarantees and what not.
+2. Find the widest strip on a small example, and name its support vectors.
+3. Explain the kernel trick: where the dot products are, and what replaces them.
+:::
+
+## Problem statement
+
+::: {.io}
+::: {.in}
+**Input**
+
+$n$ samples, each a point $x_i$ with $d$ coordinates (genes), and a label $y_i = -1$ (ALL) or $+1$ (AML).
+:::
+::: {.arrow}
+→
+:::
+::: {.out}
+**Output**
+
+A rule that labels any new point: here the sign of $w \cdot x + b$, with $w$ and $b$ learned from the samples.
+:::
+:::
+
+::: {.toy}
+**Running example.** Eight patients $A$–$H$ on two genes, the points on the previous slide. A ninth, unusual patient $I$ for the soft margin, and simulated cells for the kernel. The lab notebook `labs/12-svm.ipynb` computes every number and draws every picture.
+:::
+
+## A line as a rule {.section-head}
+
+The sign of $w \cdot x + b$.
+
+## A line, written as numbers
+
+A line in the plane of the two genes $g_1, g_2$:
+
+$$
+w_1 g_1 + w_2 g_2 + b = 0
+$$
+
+- $w = (w_1, w_2)$ points across the line, towards the side where $w \cdot x + b > 0$: we call that side AML.
+- On the other side $w \cdot x + b < 0$: ALL.
+- Patient $x$ is classified correctly when $y \cdot (w \cdot x + b) > 0$: positive for AML on the AML side, and for ALL on the ALL side.
+
+Example: $w = (1, -1)$, $b = 0$ is the line $g_1 = g_2$. Patient $E = (3, 1)$: $3 - 1 = 2 > 0$, so AML.
+
+## Many lines separate the patients
+
+![](img/three-lines.svg){.sketch .wide}
+
+All three lines put every patient on the correct side. But on the left and in the middle, one patient sits almost **on** the line: a slightly different new patient could fall on the wrong side. The number under each picture is the distance from the line to its closest patient.
+
+## How far is a patient from the line?
+
+The distance from patient $x$ to the line $w \cdot x + b = 0$:
+
+$$
+\frac{|w \cdot x + b|}{\lVert w \rVert}, \qquad \lVert w \rVert = \sqrt{w_1^2 + w_2^2}
+$$
+
+- Line $7 g_1 - 4 g_2 + 1 = 0$, patient $A = (1, 3)$: $|7 - 12 + 1| = 4$, $\lVert w \rVert = \sqrt{49 + 16} = 8.06$, distance $0.50$.
+- Line $g_1 = g_2$, patient $A$: $|1 - 3| / \sqrt{2} = 1.41$.
+
+The number under each picture is this distance for the closest patient.
+
+## The perceptron {.section-head}
+
+Correct the line at every mistake.
+
+## The perceptron rule
+
+Start with $w = (0, 0)$, $b = 0$. Go through the patients again and again. For each patient $x$ with label $y$:
+
+1. Compute $s = w \cdot x + b$.
+2. **Correct** ($y \cdot s > 0$): do nothing.
+3. **Mistake** ($y \cdot s \le 0$): add the patient to the line, $w \leftarrow w + y\,x$ and $b \leftarrow b + y$.
+
+Stop when a full pass makes no mistake (Rosenblatt, 1958). Adding $y\,x$ turns $w$ towards the patient's correct side.
+
+## Round 1: patient $D$
+
+:::: {.split .fig-right}
+::: {.pane}
+Order: $D, A, B, C, E, F, G, H$.
+
+$D = (1, 7)$, ALL ($y = -1$). With $w = (0, 0)$: $s = 0$, so $y \cdot s = 0$: a mistake.
+
+$w \leftarrow (0, 0) - (1, 7) = (-1, -7)$, $\;b \leftarrow -1$.
+
+Now almost everything, all patients included, is called ALL.
+:::
+::: {.pane}
+![](img/perc-1.svg){.sketch}
+:::
+::::
+
+## Round 1: patient $E$
+
+:::: {.split .fig-right}
+::: {.pane}
+$A, B, C$ are ALL and $s$ is negative for them: correct.
+
+$E = (3, 1)$, AML: $s = -3 - 7 - 1 = -11$. Wrong side.
+
+$w \leftarrow (-1, -7) + (3, 1) = (2, -6)$, $\;b \leftarrow -1 + 1 = 0$.
+
+The line swings up; the AML side grows.
+:::
+::: {.pane}
+![](img/perc-2.svg){.sketch}
+:::
+::::
+
+## Round 1: patient $F$, and the end
+
+:::: {.split .fig-right}
+::: {.pane}
+$F = (5, 2)$, AML: $s = 10 - 12 + 0 = -2$. Wrong side.
+
+$w \leftarrow (2, -6) + (5, 2) = (7, -4)$, $\;b \leftarrow 1$.
+
+$G$ and $H$ are correct. Round 2 goes through all eight with no mistake: **stop**. The rule: $7 g_1 - 4 g_2 + 1 > 0$ means AML.
+:::
+::: {.pane}
+![](img/perc-3.svg){.sketch}
+:::
+::::
+
+## The perceptron in Python
+
+```python
+w, b = [0, 0], 0
+while True:
+    mistakes = 0
+    for x, y in patients:                    # y = -1 (ALL) or +1 (AML)
+        if y * (w[0]*x[0] + w[1]*x[1] + b) <= 0:
+            w = [w[0] + y*x[0], w[1] + y*x[1]]
+            b = b + y
+            mistakes += 1
+    if mistakes == 0:
+        break
+```
+
+One pass is one sweep through the patients; each pass costs $O(n d)$ for $n$ patients and $d$ genes.
+
+## What the perceptron guarantees
+
+- **If** some line separates the two labels, the perceptron stops, after a bounded number of mistakes (Novikoff, 1962). The bound is small when the two groups are far apart.
+- If **no** line separates them, it never stops: the mistakes go on for ever.
+- Where it stops depends on the order. In alphabetical order it stops on $g_1 = g_2$ after two corrections; in our order on $7 g_1 - 4 g_2 + 1 = 0$, whose closest patient is only $0.50$ away.
+
+::: {.takeaway}
+The perceptron finds **a** separating line, not the best one.
+:::
+
+## The widest strip {.section-head}
+
+Keep the new patients safe.
+
+## Why a wide strip
+
+A new patient is never exactly like the training patients. If the line passes close to a training patient, a slightly different new patient falls on the wrong side.
+
+- Draw a **strip** around the line, with no patient inside.
+- The wider the strip, the more a new patient may differ and still land on the right side.
+
+Among all separating lines, choose the one with the **widest** empty strip: the **maximum-margin** line (Vapnik and colleagues, 1960s–1990s).
+
+## The widest strip, found by hand
+
+:::: {.split .fig-right}
+::: {.pane}
+The closest pair across the two groups is $A = (1, 3)$ and $E = (3, 1)$, at distance $\sqrt{2^2 + 2^2} = 2.83$.
+
+- The widest strip between two points: cut halfway, at right angles. That is the line $g_1 = g_2$.
+- No other patient falls inside the strip, so it is $2.83$ wide: each side $1.41$.
+
+Compare: the perceptron's line left only $0.50$.
+:::
+::: {.pane}
+![](img/margin-strip.svg){.sketch}
+:::
+::::
+
+## Support vectors
+
+The patients on the edge of the strip, here $A$ and $E$, are the **support vectors**: they hold the strip in place.
+
+- Write the line so that its edges are at $w \cdot x + b = \pm 1$: here $w = (0.5, -0.5)$, $b = 0$. Then $A$ gives $0.5 - 1.5 = -1$, and $E$ gives $1.5 - 0.5 = +1$.
+- The width of the strip is then $2 / \lVert w \rVert = 2 / 0.71 = 2.83$.
+
+::: {.takeaway}
+Widest strip $=$ smallest $\lVert w \rVert$, with every patient at $y\,(w \cdot x + b) \ge 1$. Programs solve exactly this problem.
+:::
+
+## Delete a patient who is not a support vector
+
+:::: {.split .fig-right}
+::: {.pane}
+Remove $C$, deep inside the ALL group, and find the widest strip again.
+
+Nothing changes: same line $g_1 = g_2$, same width $2.83$, same support vectors $A$ and $E$.
+
+$C$ never touched the strip. The rule would be the same if $C$ had never been measured.
+:::
+::: {.pane}
+![](img/drop-C.svg){.sketch}
+:::
+::::
+
+## Delete a support vector
+
+:::: {.split .fig-right}
+::: {.pane}
+Remove $A$ instead. Now the strip can tilt and widen until it touches $B$, $E$ and $F$:
+
+- new line $2 g_1 - 4 g_2 + 7 = 0$;
+- width $4.02$;
+- new support vectors $B$, $E$, $F$.
+
+The rule depends **only** on the support vectors.
+:::
+::: {.pane}
+![](img/drop-A.svg){.sketch}
+:::
+::::
+
+## How programs find the widest strip
+
+- The problem, smallest $\lVert w \rVert$ with every patient on its side of the strip, has a single best answer and no local traps: a **convex** problem.
+- Standard programs solve it by improving two patients' weights at a time, repeatedly, until nothing can improve (Platt, 1998).
+- The result is a **support-vector machine** (Boser, Guyon & Vapnik, 1992; Cortes & Vapnik, 1995).
+
+The lab runs this method on the eight patients and finds $g_1 = g_2$, with $A$ and $E$.
+
+## When the patients overlap
+
+:::: {.split .fig-right}
+::: {.pane}
+Add patient $I = (2, 4)$, AML but with an ALL-like profile: perhaps a rare subtype, perhaps a mislabelled sample.
+
+- No line separates all nine.
+- The perceptron would never stop.
+- A strip without patients inside does not exist.
+
+We need a rule that **tolerates** a few patients inside the strip, or even on the wrong side.
+:::
+::: {.pane}
+![](img/patients-I.svg){.sketch}
+:::
+::::
+
+## The soft margin
+
+Allow patient $i$ to violate the strip by an amount $\xi_i \ge 0$, at a price:
+
+$$
+\text{minimise} \quad \tfrac{1}{2} \lVert w \rVert^2 + C \sum_i \xi_i
+$$
+
+- $\lVert w \rVert$ small: a wide strip.
+- $\sum \xi_i$ small: few, small violations.
+- **$C$** sets the exchange rate. Large $C$: violations are expensive. Small $C$: a wide strip matters more.
+
+## Two choices of $C$
+
+![](img/soft-margin.svg){.sketch .below}
+
+- **$C = 0.1$:** the strip stays $5.32$ wide; $I$ lands on the wrong side and is flagged for a second look.
+- **$C = 100$:** the line bends around $I$; the strip shrinks to $0.45$, resting on one unusual patient.
+
+$C$ is chosen by testing on unseen patients.
+
+## Curved boundaries: kernels {.section-head}
+
+When no line works.
+
+## No threshold works
+
+![](img/lift-1d.svg){.sketch .wide}
+
+Fasting blood glucose: too low and too high are both dangerous, the middle is healthy. On the number line no single threshold separates healthy from sick. Add the **square** of the value as a second coordinate: now a straight line separates them.
+
+## In two genes: a ring
+
+:::: {.split .fig-right}
+::: {.pane}
+Simulated cells: healthy ones (orange) in the middle of two genes, diseased ones (blue) in a ring around them.
+
+- No straight line separates them: the perceptron keeps making mistakes, round after round.
+- The boundary we want is a **circle**.
+
+Same trick: add new coordinates such as $g_1^2$, $g_1 g_2$, $g_2^2$. In the new space the circle becomes a flat plane.
+:::
+::: {.pane}
+![](img/ring-plain.svg){.sketch}
+:::
+::::
+
+## The cost of new coordinates
+
+- Two genes, all products of two: 3 new coordinates. Fine.
+- 7,000 genes, all products of two: about 25 million coordinates per patient.
+- Products of three, or curves of every shape: billions, or infinitely many.
+
+We would like the curved boundary without ever writing those coordinates down.
+
+## Where the coordinates appear
+
+Look at the perceptron again. Every correction **adds** a patient to $w$. So after training
+
+$$
+w = \sum_i \alpha_i\, y_i\, x_i , \qquad \alpha_i = \text{number of mistakes made on patient } i .
+$$
+
+In the leukaemia toy: $\alpha_D = \alpha_E = \alpha_F = 1$, so $w = -D + E + F = -(1, 7) + (3, 1) + (5, 2) = (7, -4)$.
+
+A new patient $z$ is then scored by
+
+$$
+w \cdot z + b = \sum_i \alpha_i\, y_i\, (x_i \cdot z) + b .
+$$
+
+Patients enter **only** through dot products $x_i \cdot z$.
+
+## Scoring a new patient, two ways
+
+New patient $z = (4, 4)$. The trained perceptron has $w = (7, -4)$, $b = 1$.
+
+- Through $w$: $7 \cdot 4 - 4 \cdot 4 + 1 = 13$.
+- Through the patients that caused corrections: $D \cdot z = 32$, $E \cdot z = 16$, $F \cdot z = 28$, so $-32 + 16 + 28 + 1 = 13$.
+
+Same score, positive: AML. The second way never needs $w$, only dot products with the training patients.
+
+## The kernel trick
+
+Replace every dot product $x_i \cdot z$ by a **kernel** $K(x_i, z)$, a similarity that equals a dot product in some larger space.
+
+Example: $K(x, z) = (x \cdot z)^2$. For $x = (1, 2)$, $z = (3, 1)$:
+
+- directly: $x \cdot z = 3 + 2 = 5$, so $K = 25$;
+- through new coordinates $\varphi(x) = (x_1^2, \sqrt{2}\, x_1 x_2, x_2^2)$: $\varphi(x) = (1, 2.83, 4)$, $\varphi(z) = (9, 4.24, 1)$, and $\varphi(x) \cdot \varphi(z) = 9 + 12 + 4 = 25$.
+
+Same number. The kernel computes the dot product in the larger space **without ever building** $\varphi$.
+
+## The kernel perceptron on the ring
+
+:::: {.split .fig-right}
+::: {.pane}
+The same perceptron, with $x_i \cdot z$ replaced by $K(x_i, z) = (1 + x_i \cdot z)^2$.
+
+- It stops after 13 mistakes, made on 11 of the 60 cells.
+- Its boundary is a closed curve around the healthy cells (shaded).
+
+Nothing in the algorithm changed except the similarity.
+:::
+::: {.pane}
+![](img/ring-kernel.svg){.sketch}
+:::
+::::
+
+## Kernels in biology
+
+- **Gaussian kernel** $K(x, z) = e^{-\lVert x - z \rVert^2 / s^2}$: similar patients count, distant ones hardly at all. Boundaries of almost any shape.
+- **String kernels:** compare two DNA or protein sequences by the short words they share, the $k$-mers of week 7. Used to recognise splice sites in raw sequence (Sonnenburg et al., 2007).
+- The widest-strip problem, too, needs only dot products: support-vector machines use kernels in the same way.
+
+::: {.takeaway}
+A kernel is a choice of similarity. The algorithm stays the same; only $K$ changes.
+:::
+
+## More genes than patients {.section-head}
+
+A line always fits.
+
+## Three patients, two genes
+
+![](img/any-labels.svg){.sketch .wide}
+
+Three patients, in any arrangement that is not a straight row: **every** way of labelling them can be separated by a line. In general, with at least $n - 1$ genes, $n$ patients can always be separated, whatever their labels.
+
+## Separating is not learning
+
+Golub's data: 38 patients, about 7,000 genes. A separating line **always** exists, even with labels assigned by coin toss.
+
+- The lab draws random labels for 20 patients with 50 genes: the perceptron separates them perfectly within five passes.
+- On 1,000 new random patients, that rule is right 49 % of the time: no better than guessing.
+
+::: {.takeaway}
+A rule is only as good as its performance on patients it has **not** seen. Keep test patients aside, as Golub did with 34; or rotate which patients are held out (cross-validation).
+:::
+
+## Which methods today? {.section-head}
+
+The line is still everywhere.
+
+## Linear rules today
+
+- **Logistic regression:** a line, scored by probabilities instead of a strip. The standard rule in clinical prediction.
+- **Polygenic scores:** a person's risk of a disease as a weighted sum over hundreds of thousands of genetic variants: $w \cdot x$ again.
+- **Support-vector machines:** standard for expression data around 2000 (Furey et al., 2000); still used for small samples with many features.
+
+## Beyond lines
+
+- **Random forests** (Breiman, 2001): many small decision trees vote. Robust, little tuning.
+- **Neural networks:** they **learn** the new coordinates $\varphi$ from the data, instead of fixing a kernel in advance. They need many more labelled samples.
+- Whatever the method, the rules of today hold: the strip-like safety margin for new samples, and testing on samples never seen.
+
+## Back to the leukaemias
+
+1. Measure expression in labelled patients.
+2. Learn a rule: a line, or a curved boundary through a kernel.
+3. Prefer the rule that leaves a wide margin, and check it on new patients.
+
+The same recipe is used wherever samples carry labels: tumour subtypes, cell types, disease risk.
+
+## Open `labs/12-svm.ipynb`
+
+::: {.lab}
+::: {.lab-tag}
+Lab · at home, or shown in class · Python, with plots
+:::
+
+1. The eight patients and three candidate lines, with their distances.
+2. The perceptron, round by round, in two orders.
+3. The widest strip with a small solver; delete $C$, then $A$.
+4. The soft margin for patient $I$ at several values of $C$.
+5. The kernel perceptron on the ring; random labels with 50 genes.
+6. Answer Q1–Q3 without notes.
+:::
+
+## A bit of history
+
+::: {.history}
+- **Rosenblatt** (1958): the perceptron. **Novikoff** (1962): it stops if a line exists.
+- **Aizerman, Braverman & Rozonoer** (1964): the kernel idea, in a perceptron.
+- **Boser, Guyon & Vapnik** (1992), **Cortes & Vapnik** (1995): support-vector machines with soft margin.
+- **Golub et al.** (1999): leukaemia classified from expression. **Furey et al.** (2000): with support-vector machines.
+:::
+
+## Tools that use this
+
+::: {.tools}
+- **scikit-learn** (`Perceptron`, `SVC`, `LogisticRegression`), **LIBSVM**: today's algorithms.
+- R: `e1071`, `kernlab` for support-vector machines; `glmnet` for logistic regression with many genes.
+- **PLINK**, **PRSice**: polygenic scores.
+:::
+
+## Extensions
+
+::: {.ext}
+- **Feature selection:** with 7,000 genes, which ones does the rule use? Recursive removal of the least-weighted genes (Guyon et al., 2002).
+- **More than two classes:** one rule per class against the rest, then the most confident wins.
+- **Regularisation:** penalise $\lVert w \rVert$ in any linear method, as the widest strip does, to stay safe when genes outnumber patients.
+:::
+
+## What you should be able to answer
+
+::: {.muted}
+Without notes. Q1–Q2 cover today's material; **Q3** asks about a situation we did not practise.
+:::
+
+::: {.qs}
+::: {.q}
+[Q1]{.tag} The perceptron stopped on $7 g_1 - 4 g_2 + 1 = 0$. Why is $g_1 = g_2$ a better rule for new patients, and which patients determine it?
+:::
+::: {.q}
+[Q2]{.tag} In the kernel perceptron, where do the patients enter the computation, and what replaces it? Why is that cheaper than computing new coordinates?
+:::
+::: {.q .q3}
+[Q3]{.tag} A rule trained on 40 patients with 20,000 genes separates them perfectly. A colleague concludes the rule is excellent. What do you answer, and what would you do?
+:::
+:::
+
+::: notes
+Q3: with more genes than patients a separating line always exists, even for random labels; perfect training accuracy says nothing. Hold out patients or cross-validate; prefer wide margins or other regularisation; report performance on unseen patients.
+:::
+
+## The course in review {.section-head}
+
+Twelve weeks, one way of thinking.
+
+## Weeks 1–6
+
+| week | biological question | algorithmic idea |
+|---|---|---|
+| 1 | how fast does a method scale? | counting steps, big-O, reuse instead of recompute |
+| 2 | the shortest route through many sites | exhaustive search, and why it explodes |
+| 3 | aligning two genes | dynamic programming on a table |
+| 4 | long genes, RNA folds, hidden states | the same table, in linear memory, on intervals, along a chain |
+| 5 | restriction maps, motifs | search trees pruned by bounds |
+| 6 | genome rearrangements | greedy rules and how far from optimal they are |
+
+## Weeks 7–12
+
+| week | biological question | algorithmic idea |
+|---|---|---|
+| 7 | assembling a genome from reads | graphs: Euler paths instead of Hamilton paths |
+| 8 | finding a pattern in a genome | suffix trees and suffix arrays: index once, search fast |
+| 9 | mapping millions of reads | the Burrows–Wheeler transform: search backward |
+| 10 | the family tree of a virus | greedy joining, dynamic programming on trees |
+| 11 | cell types without labels | clustering and principal components |
+| 12 | classifying a tumour | separating lines, margins, kernels |
+
+## The questions behind every week
+
+For any new problem, ask:
+
+1. **What is the input, and what is the output?**
+2. **How many candidates** are there? If exponentially many, what lets us avoid trying them all: a table (dynamic programming), a bound, a greedy rule, an index?
+3. **What does it cost**, in time and memory, as the data grow?
+4. **Is the answer exact,** or a good guess, and how do we check it?
+
+## What the exam asks
+
+Closed book, 2 hours, in English or German.
+
+- **Explain** a method on a small example, as in the lectures: fill a table, join a pair, run a perceptron round.
+- **Define** central ideas: big-O, dynamic programming, greedy versus exact, Euler versus Hamilton paths, margin.
+- **Outline an approach** to a small problem you have not seen, guided by hints: the Q3 of every week.
+
+::: {.takeaway}
+If you can replay each week's running example and answer its Q3, you are prepared.
+:::
+
+## Summary
+
+::: {.takeaway}
+A line classifies by the sign of $w \cdot x + b$. The perceptron finds one by correcting each mistake; it finds a line, not the best one.
+:::
+
+::: {.takeaway}
+The widest strip is the safest rule; only the support vectors fix it. The soft margin trades width against a few violations.
+:::
+
+::: {.takeaway}
+Patients enter only through dot products; a kernel replaces them and gives curved boundaries without new coordinates. With more genes than patients, test on unseen patients.
+:::
+
+## Reading
+
+::: {.read}
+- Golub et al. (1999). Molecular classification of cancer: class discovery and class prediction by gene expression monitoring. *Science* 286.
+- Cortes & Vapnik (1995). Support-vector networks. *Machine Learning* 20.
+- Furey et al. (2000). Support vector machine classification and validation of cancer tissue samples using microarray expression data. *Bioinformatics* 16.
+- Noble (2006). What is a support vector machine? *Nature Biotechnology* 24.
+- Hastie, Tibshirani & Friedman (2009). *The Elements of Statistical Learning*, chapters 4 and 12.
+:::

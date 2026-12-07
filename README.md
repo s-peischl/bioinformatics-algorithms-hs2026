@@ -28,6 +28,8 @@ This repository is meant for **students**: clone it, open the Quarto slides, and
   - Lab: `Slides/labs/10-trees.ipynb`
 - **Week 11** — Clustering and projection: hierarchical clustering, k-means, principal components, single-cell groups (`Slides/11-clustering.qmd`, [PDF](Slides/11-clustering.pdf))
   - Lab: `Slides/labs/11-kmeans.ipynb` (needs `matplotlib`, `numpy`)
+- **Week 12** — Linear separators and kernels: the perceptron, the widest strip, kernels, course review (`Slides/12-separators.qmd`, [PDF](Slides/12-separators.pdf))
+  - Lab: `Slides/labs/12-svm.ipynb` (needs `matplotlib`, `numpy`)
 
 Later weeks will be added as the course progresses.
 
@@ -64,6 +66,7 @@ Later weeks will be added as the course progresses.
    - Week 9: `Slides/labs/09-bwt.ipynb`
    - Week 10: `Slides/labs/10-trees.ipynb`
    - Week 11: `Slides/labs/11-kmeans.ipynb` (needs `matplotlib`, `numpy`)
+   - Week 12: `Slides/labs/12-svm.ipynb` (needs `matplotlib`, `numpy`)
 
 ## Course
 

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 500" width="756" height="700" preserveAspectRatio="xMidYMid meet">
+  <rect width="540" height="500" fill="#ffffff"/>
+  <defs><marker id="ah-2a5a8c" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#2a5a8c"/></marker><marker id="ah-b56a3a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#b56a3a"/></marker><marker id="ah-6b7380" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#6b7380"/></marker><marker id="ah-1c2430" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1c2430"/></marker></defs>
+  <line x1="112.2" y1="407.8" x2="476.7" y2="407.8" stroke="#6b7380" stroke-width="1.6"/>
+  <line x1="112.2" y1="407.8" x2="112.2" y2="43.3" stroke="#6b7380" stroke-width="1.6"/>
+  <text x="112.2" y="431.8" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">0</text>
+  <text x="100.2" y="412.8" text-anchor="end" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">0</text>
+  <text x="290.0" y="431.8" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">4</text>
+  <text x="100.2" y="235.0" text-anchor="end" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">4</text>
+  <text x="467.8" y="431.8" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">8</text>
+  <text x="100.2" y="57.2" text-anchor="end" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">8</text>
+  <text x="290.0" y="457.8" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#1c2430">gene 1</text>
+  <text x="68.22222222222223" y="230.0" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#1c2430" text-anchor="middle" transform="rotate(-90 68.22222222222223 230.0)">gene 2</text>
+  <circle cx="156.66666666666666" cy="274.44444444444446" r="16" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="156.7" y="280.4" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c">A</text>
+  <circle cx="201.11111111111111" cy="185.55555555555554" r="16" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="201.1" y="191.6" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c">B</text>
+  <circle cx="112.22222222222223" cy="185.55555555555554" r="16" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="112.2" y="191.6" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c">C</text>
+  <circle cx="156.66666666666666" cy="96.66666666666663" r="16" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="156.7" y="102.7" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c">D</text>
+  <circle cx="245.55555555555557" cy="363.33333333333337" r="16" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="245.6" y="369.3" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a">E</text>
+  <circle cx="334.44444444444446" cy="318.8888888888889" r="16" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="334.4" y="324.9" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a">F</text>
+  <circle cx="334.44444444444446" cy="407.77777777777777" r="16" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="334.4" y="413.8" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a">G</text>
+  <circle cx="423.33333333333337" cy="363.33333333333337" r="16" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="423.3" y="369.3" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a">H</text>
+  <circle cx="201.11111111111111" cy="230.0" r="24" fill="none" stroke="#1c2430" stroke-width="2.4"/>
+  <circle cx="201.11111111111111" cy="230.0" r="16" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="201.1" y="236.0" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a">I</text>
+  <text x="165.6" y="52.2" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#2a5a8c">ALL</text>
+  <text x="396.7" y="256.7" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#b56a3a">AML</text>
+</svg>

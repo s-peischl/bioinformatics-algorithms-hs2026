@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1400" height="602" preserveAspectRatio="xMidYMid meet">
+  <rect width="1000" height="430" fill="#ffffff"/>
+  <defs><marker id="ah-2a5a8c" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#2a5a8c"/></marker><marker id="ah-b56a3a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#b56a3a"/></marker><marker id="ah-6b7380" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#6b7380"/></marker><marker id="ah-1c2430" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1c2430"/></marker></defs>
+  <line x1="60.0" y1="300.0" x2="440.0" y2="300.0" stroke="#6b7380" stroke-width="1.6"/>
+  <text x="60.0" y="326.0" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">0</text>
+  <text x="232.7" y="326.0" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">5</text>
+  <text x="405.5" y="326.0" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">10</text>
+  <circle cx="129.0909090909091" cy="300" r="11" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="129.1" y="306.0" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a"></text>
+  <circle cx="163.63636363636363" cy="300" r="11" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="163.6" y="306.0" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a"></text>
+  <circle cx="370.90909090909093" cy="300" r="11" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="370.9" y="306.0" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a"></text>
+  <circle cx="405.45454545454544" cy="300" r="11" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="405.5" y="306.0" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a"></text>
+  <circle cx="215.45454545454547" cy="300" r="11" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="215.5" y="306.0" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c"></text>
+  <circle cx="232.72727272727272" cy="300" r="11" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="232.7" y="306.0" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c"></text>
+  <circle cx="250.0" cy="300" r="11" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="250.0" y="306.0" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c"></text>
+  <circle cx="284.54545454545456" cy="300" r="11" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="284.5" y="306.0" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c"></text>
+  <text x="250.0" y="380.0" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#1c2430">one value per person: no single threshold</text>
+  <text x="146.4" y="262.0" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#b56a3a">too low</text>
+  <text x="388.2" y="262.0" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#b56a3a">too high</text>
+  <line x1="580.0" y1="360.0" x2="960.0" y2="360.0" stroke="#6b7380" stroke-width="1.6"/>
+  <line x1="580.0" y1="360.0" x2="580.0" y2="40.0" stroke="#6b7380" stroke-width="1.6"/>
+  <text x="770.0" y="400.0" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#1c2430">value</text>
+  <text x="590.0" y="69.1" text-anchor="start" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#1c2430">value²</text>
+  <polyline points="580.0,360.0 583.5,360.0 586.9,359.9 590.4,359.7 593.8,359.5 597.3,359.3 600.7,359.0 604.2,358.6 607.6,358.1 611.1,357.6 614.5,357.1 618.0,356.5 621.5,355.8 624.9,355.1 628.4,354.3 631.8,353.5 635.3,352.6 638.7,351.6 642.2,350.6 645.6,349.5 649.1,348.4 652.5,347.2 656.0,345.9 659.5,344.6 662.9,343.2 666.4,341.8 669.8,340.3 673.3,338.8 676.7,337.2 680.2,335.5 683.6,333.8 687.1,332.0 690.5,330.2 694.0,328.3 697.5,326.4 700.9,324.4 704.4,322.3 707.8,320.2 711.3,318.0 714.7,315.8 718.2,313.5 721.6,311.1 725.1,308.7 728.5,306.2 732.0,303.7 735.5,301.1 738.9,298.4 742.4,295.7 745.8,293.0 749.3,290.2 752.7,287.3 756.2,284.3 759.6,281.3 763.1,278.3 766.5,275.2 770.0,272.0 773.5,268.8 776.9,265.5 780.4,262.1 783.8,258.7 787.3,255.3 790.7,251.8 794.2,248.2 797.6,244.5 801.1,240.8 804.5,237.1 808.0,233.3 811.5,229.4 814.9,225.5 818.4,221.5 821.8,217.5 825.3,213.4 828.7,209.2 832.2,205.0 835.6,200.7 839.1,196.4 842.5,192.0 846.0,187.5 849.5,183.0 852.9,178.4 856.4,173.8 859.8,169.1 863.3,164.4 866.7,159.6 870.2,154.7 873.6,149.8 877.1,144.8 880.5,139.8 884.0,134.7 887.5,129.6 890.9,124.4 894.4,119.1 897.8,113.8 901.3,108.4 904.7,103.0 908.2,97.5 911.6,91.9 915.1,86.3 918.5,80.6 922.0,74.9 925.5,69.1 928.9,63.2 932.4,57.3 935.8,51.4 939.3,45.4 942.7,39.3" fill="none" stroke="#c9ced6" stroke-width="1.6"/>
+  <line x1="621.5" y1="404.4" x2="953.1" y2="83.2" stroke="#1c2430" stroke-width="3"/>
+  <circle cx="649.0909090909091" cy="348.3636363636364" r="11" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="649.1" y="354.4" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a"></text>
+  <circle cx="683.6363636363636" cy="333.8181818181818" r="11" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="683.6" y="339.8" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a"></text>
+  <circle cx="890.909090909091" cy="124.36363636363637" r="11" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="890.9" y="130.4" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a"></text>
+  <circle cx="925.4545454545455" cy="69.09090909090912" r="11" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="925.5" y="75.1" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a"></text>
+  <circle cx="735.4545454545455" cy="301.0909090909091" r="11" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="735.5" y="307.1" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c"></text>
+  <circle cx="752.7272727272727" cy="287.27272727272725" r="11" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="752.7" y="293.3" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c"></text>
+  <circle cx="770.0" cy="272.0" r="11" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="770.0" y="278.0" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c"></text>
+  <circle cx="804.5454545454545" cy="237.0909090909091" r="11" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="804.5" y="243.1" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c"></text>
+  <text x="770.0" y="18.0" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#1c2430">add value² as a second coordinate: a line separates</text>
+</svg>

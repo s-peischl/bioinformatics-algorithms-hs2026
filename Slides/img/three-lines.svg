@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 500" width="2100" height="700" preserveAspectRatio="xMidYMid meet">
+  <rect width="1500" height="500" fill="#ffffff"/>
+  <defs><marker id="ah-2a5a8c" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#2a5a8c"/></marker><marker id="ah-b56a3a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#b56a3a"/></marker><marker id="ah-6b7380" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#6b7380"/></marker><marker id="ah-1c2430" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1c2430"/></marker></defs>
+  <line x1="102.2" y1="407.8" x2="466.7" y2="407.8" stroke="#6b7380" stroke-width="1.6"/>
+  <line x1="102.2" y1="407.8" x2="102.2" y2="43.3" stroke="#6b7380" stroke-width="1.6"/>
+  <text x="102.2" y="431.8" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">0</text>
+  <text x="90.2" y="412.8" text-anchor="end" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">0</text>
+  <text x="280.0" y="431.8" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">4</text>
+  <text x="90.2" y="235.0" text-anchor="end" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">4</text>
+  <text x="457.8" y="431.8" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">8</text>
+  <text x="90.2" y="57.2" text-anchor="end" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">8</text>
+  <text x="280.0" y="457.8" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#1c2430">gene 1</text>
+  <text x="58.22222222222223" y="230.0" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#1c2430" text-anchor="middle" transform="rotate(-90 58.22222222222223 230.0)">gene 2</text>
+  <line x1="213.3" y1="430.0" x2="213.3" y2="30.0" stroke="#1c2430" stroke-width="3.4"/>
+  <circle cx="146.66666666666666" cy="274.44444444444446" r="16" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="146.7" y="280.4" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c">A</text>
+  <circle cx="191.11111111111111" cy="185.55555555555554" r="16" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="191.1" y="191.6" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c">B</text>
+  <circle cx="102.22222222222223" cy="185.55555555555554" r="16" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="102.2" y="191.6" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c">C</text>
+  <circle cx="146.66666666666666" cy="96.66666666666663" r="16" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="146.7" y="102.7" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c">D</text>
+  <circle cx="235.55555555555557" cy="363.33333333333337" r="16" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="235.6" y="369.3" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a">E</text>
+  <circle cx="324.44444444444446" cy="318.8888888888889" r="16" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="324.4" y="324.9" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a">F</text>
+  <circle cx="324.44444444444446" cy="407.77777777777777" r="16" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="324.4" y="413.8" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a">G</text>
+  <circle cx="413.33333333333337" cy="363.33333333333337" r="16" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="413.3" y="369.3" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a">H</text>
+  <text x="290.0" y="494.0" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#1c2430">g1 = 2.5:  closest patient 0.50</text>
+  <line x1="602.2" y1="407.8" x2="966.7" y2="407.8" stroke="#6b7380" stroke-width="1.6"/>
+  <line x1="602.2" y1="407.8" x2="602.2" y2="43.3" stroke="#6b7380" stroke-width="1.6"/>
+  <text x="602.2" y="431.8" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">0</text>
+  <text x="590.2" y="412.8" text-anchor="end" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">0</text>
+  <text x="780.0" y="431.8" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">4</text>
+  <text x="590.2" y="235.0" text-anchor="end" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">4</text>
+  <text x="957.8" y="431.8" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">8</text>
+  <text x="590.2" y="57.2" text-anchor="end" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">8</text>
+  <text x="780.0" y="457.8" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#1c2430">gene 1</text>
+  <text x="558.2222222222222" y="230.0" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#1c2430" text-anchor="middle" transform="rotate(-90 558.2222222222222 230.0)">gene 2</text>
+  <line x1="583.2" y1="430.0" x2="811.7" y2="30.0" stroke="#1c2430" stroke-width="3.4"/>
+  <circle cx="646.6666666666666" cy="274.44444444444446" r="16" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="646.7" y="280.4" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c">A</text>
+  <circle cx="691.1111111111111" cy="185.55555555555554" r="16" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="691.1" y="191.6" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c">B</text>
+  <circle cx="602.2222222222222" cy="185.55555555555554" r="16" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="602.2" y="191.6" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c">C</text>
+  <circle cx="646.6666666666666" cy="96.66666666666663" r="16" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="646.7" y="102.7" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c">D</text>
+  <circle cx="735.5555555555555" cy="363.33333333333337" r="16" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="735.6" y="369.3" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a">E</text>
+  <circle cx="824.4444444444445" cy="318.8888888888889" r="16" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="824.4" y="324.9" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a">F</text>
+  <circle cx="824.4444444444445" cy="407.77777777777777" r="16" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="824.4" y="413.8" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a">G</text>
+  <circle cx="913.3333333333334" cy="363.33333333333337" r="16" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="913.3" y="369.3" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a">H</text>
+  <text x="790.0" y="494.0" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#1c2430">7 g1 − 4 g2 + 1 = 0:  closest patient 0.50</text>
+  <line x1="1102.2" y1="407.8" x2="1466.7" y2="407.8" stroke="#6b7380" stroke-width="1.6"/>
+  <line x1="1102.2" y1="407.8" x2="1102.2" y2="43.3" stroke="#6b7380" stroke-width="1.6"/>
+  <text x="1102.2" y="431.8" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">0</text>
+  <text x="1090.2" y="412.8" text-anchor="end" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">0</text>
+  <text x="1280.0" y="431.8" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">4</text>
+  <text x="1090.2" y="235.0" text-anchor="end" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">4</text>
+  <text x="1457.8" y="431.8" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">8</text>
+  <text x="1090.2" y="57.2" text-anchor="end" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#6b7380">8</text>
+  <text x="1280.0" y="457.8" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#1c2430">gene 1</text>
+  <text x="1058.2222222222222" y="230.0" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#1c2430" text-anchor="middle" transform="rotate(-90 1058.2222222222222 230.0)">gene 2</text>
+  <line x1="1080.0" y1="430.0" x2="1480.0" y2="30.0" stroke="#b56a3a" stroke-width="3.4"/>
+  <circle cx="1146.6666666666667" cy="274.44444444444446" r="16" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="1146.7" y="280.4" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c">A</text>
+  <circle cx="1191.111111111111" cy="185.55555555555554" r="16" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="1191.1" y="191.6" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c">B</text>
+  <circle cx="1102.2222222222222" cy="185.55555555555554" r="16" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="1102.2" y="191.6" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c">C</text>
+  <circle cx="1146.6666666666667" cy="96.66666666666663" r="16" fill="#eef3f8" stroke="#2a5a8c" stroke-width="2.6"/>
+  <text x="1146.7" y="102.7" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#2a5a8c">D</text>
+  <circle cx="1235.5555555555557" cy="363.33333333333337" r="16" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="1235.6" y="369.3" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a">E</text>
+  <circle cx="1324.4444444444443" cy="318.8888888888889" r="16" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="1324.4" y="324.9" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a">F</text>
+  <circle cx="1324.4444444444443" cy="407.77777777777777" r="16" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="1324.4" y="413.8" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a">G</text>
+  <circle cx="1413.3333333333335" cy="363.33333333333337" r="16" fill="#f7f3ee" stroke="#b56a3a" stroke-width="2.6"/>
+  <text x="1413.3" y="369.3" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#b56a3a">H</text>
+  <text x="1290.0" y="494.0" text-anchor="middle" font-family="'Source Sans 3','Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#b56a3a">g1 = g2:  closest patient 1.41</text>
+</svg>
